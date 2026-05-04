@@ -1,0 +1,283 @@
+-- ============================================================
+-- FILE: 07_constraints.sql
+-- PURPOSE: Define primary and foreign key constraints
+-- PROJECT: Inventory & Procurement Analytics
+-- ============================================================
+
+USE inventory_project;
+
+-- ============================================================
+-- PRIMARY KEY CONSTRAINTS
+-- PURPOSE: Ensure each table has a unique identifier
+-- ============================================================
+
+-- Items Master
+ALTER TABLE items_master
+ADD PRIMARY KEY (item_id);
+
+-- Suppliers
+ALTER TABLE suppliers
+ADD PRIMARY KEY (supplier_id);
+
+-- Purchase Orders
+ALTER TABLE purchase_orders
+ADD PRIMARY KEY (po_id);
+
+-- Purchase Requests
+ALTER TABLE purchase_requests
+ADD PRIMARY KEY (pr_id);
+
+-- Goods Receipts
+ALTER TABLE goods_receipts
+ADD PRIMARY KEY (grn_id);
+
+-- Material Issues
+ALTER TABLE material_issues
+ADD PRIMARY KEY (issue_id);
+
+
+-- ============================================================
+-- FOREIGN KEY CONSTRAINTS
+-- PURPOSE: Establish relationships between tables
+-- ============================================================
+
+-- Link purchase_orders to items_master
+ALTER TABLE purchase_orders
+ADD CONSTRAINT fk_po_item
+FOREIGN KEY (item_id)
+REFERENCES items_master(item_id);
+
+-- Link purchase_orders to suppliers
+ALTER TABLE purchase_orders
+ADD CONSTRAINT fk_po_supplier
+FOREIGN KEY (supplier_id)
+REFERENCES suppliers(supplier_id);
+
+-- Link inventory_stock to items_master
+ALTER TABLE inventory_stock
+ADD CONSTRAINT fk_stock_item
+FOREIGN KEY (item_id)
+REFERENCES items_master(item_id);
+
+-- Link material_issues to items_master
+ALTER TABLE material_issues
+ADD CONSTRAINT fk_issue_item
+FOREIGN KEY (item_id)
+REFERENCES items_master(item_id);
+
+-- Link goods_receipts to purchase_orders
+ALTER TABLE goods_receipts
+ADD CONSTRAINT fk_grn_po
+FOREIGN KEY (po_id)
+REFERENCES purchase_orders(po_id);
+
+
+-- ============================================================
+-- DESIGN NOTES
+-- ============================================================
+
+-- Primary keys ensure each record is uniquely identifiable.
+
+-- Foreign keys establish relationships between tables and maintain referential integrity.
+
+-- These constraints simulate real-world database design used in ERP systems.
+
+-- This ensures:
+-- 1. No duplicate primary records
+-- 2. No invalid references between tables
+-- 3. Strong data consistency
+
+-- ============================================================
+-- STEP 1: Modify Column Data Type
+-- TABLE: purchase_orders
+-- COLUMN: item_id
+-- PURPOSE: Convert column from TEXT to VARCHAR to support foreign key constraint
+-- ============================================================
+
+ALTER TABLE purchase_orders
+MODIFY item_id VARCHAR(20);
+
+
+-- ============================================================
+-- STEP 2: Modify Column Data Type
+-- TABLE: purchase_orders
+-- COLUMN: supplier_id
+-- PURPOSE: Convert column from TEXT to VARCHAR to support foreign key constraint
+-- ============================================================
+
+ALTER TABLE purchase_orders
+MODIFY supplier_id VARCHAR(20);
+
+
+-- ============================================================
+-- STEP 3: Modify Column Data Type
+-- TABLE: inventory_stock
+-- COLUMN: item_id
+-- PURPOSE: Convert column from TEXT to VARCHAR to support foreign key constraint
+-- ============================================================
+
+ALTER TABLE inventory_stock
+MODIFY item_id VARCHAR(20);
+
+-- ============================================================
+-- STEP 4: Modify Column Data Type
+-- TABLE: material_issues
+-- COLUMN: item_id
+-- PURPOSE: Convert column from TEXT to VARCHAR to support foreign key constraint
+-- ============================================================
+-- ============================================================
+-- STEP 5: Modify Column Data Type
+-- TABLE: goods_receipts
+-- COLUMN: po_id
+-- PURPOSE: Convert column from TEXT to VARCHAR to support foreign key constraint
+-- ============================================================
+
+ALTER TABLE goods_receipts
+MODIFY po_id VARCHAR(20);ALTER TABLE material_issues
+MODIFY item_id VARCHAR(20);
+
+
+-- ============================================================
+-- STEP 6A: Prepare items_master.item_id
+-- TABLE: items_master
+-- COLUMN: item_id
+-- PURPOSE: Convert item_id to VARCHAR and NOT NULL so it can be used as a primary key
+-- ============================================================
+
+ALTER TABLE items_master
+MODIFY item_id VARCHAR(20) NOT NULL;
+
+-- ============================================================
+-- STEP 6B: Add Primary Key to items_master
+-- TABLE: items_master
+-- COLUMN: item_id
+-- PURPOSE: Ensure each item has a unique identifier
+-- BUSINESS IMPACT: Enables other tables to reference valid inventory items
+-- ============================================================
+
+ALTER TABLE items_master
+ADD PRIMARY KEY (item_id);
+
+-- ============================================================
+-- STEP 6C: Add Foreign Key Constraint
+-- RELATIONSHIP: purchase_orders.item_id → items_master.item_id
+-- PURPOSE: Ensure every item in purchase_orders exists in items_master
+-- BUSINESS IMPACT: Prevents invalid item references in purchase orders
+-- ============================================================
+
+ALTER TABLE purchase_orders
+ADD CONSTRAINT fk_po_item
+FOREIGN KEY (item_id)
+REFERENCES items_master(item_id);
+
+-- ============================================================
+-- STEP 7A: Prepare suppliers.supplier_id
+-- TABLE: suppliers
+-- COLUMN: supplier_id
+-- PURPOSE: Convert supplier_id to VARCHAR and NOT NULL so it can be used as a primary key
+-- ============================================================
+
+ALTER TABLE suppliers
+MODIFY supplier_id VARCHAR(20) NOT NULL;
+
+-- ============================================================
+-- STEP 7B: Add Primary Key to suppliers
+-- TABLE: suppliers
+-- COLUMN: supplier_id
+-- PURPOSE: Ensure each supplier has a unique identifier
+-- BUSINESS IMPACT: Enables purchase_orders to reference valid suppliers
+-- ============================================================
+
+ALTER TABLE suppliers
+ADD PRIMARY KEY (supplier_id);
+
+
+-- ============================================================
+-- STEP 8: Add Foreign Key Constraint
+-- RELATIONSHIP: inventory_stock.item_id → items_master.item_id
+-- PURPOSE: Ensure inventory records reference valid items
+-- BUSINESS IMPACT: Maintains consistency in stock tracking
+-- ============================================================
+
+ALTER TABLE inventory_stock
+ADD CONSTRAINT fk_stock_item
+FOREIGN KEY (item_id)
+REFERENCES items_master(item_id);
+
+
+-- ============================================================
+-- STEP 9: Add Foreign Key Constraint
+-- RELATIONSHIP: material_issues.item_id → items_master.item_id
+-- PURPOSE: Ensure all issued materials reference valid items
+-- BUSINESS IMPACT: Maintains consistency in material consumption tracking
+-- ============================================================
+
+ALTER TABLE material_issues
+ADD CONSTRAINT fk_issue_item
+FOREIGN KEY (item_id)
+REFERENCES items_master(item_id);
+
+
+-- ============================================================
+-- STEP 10A: Modify Column Data Type
+-- TABLE: purchase_orders
+-- COLUMN: po_id
+-- PURPOSE: Convert po_id from TEXT to VARCHAR to support primary and foreign keys
+-- ============================================================
+
+ALTER TABLE purchase_orders
+MODIFY po_id VARCHAR(20) NOT NULL;
+
+
+-- ============================================================
+-- STEP 10B: Add Primary Key
+-- TABLE: purchase_orders
+-- COLUMN: po_id
+-- PURPOSE: Ensure each purchase order has a unique identifier
+-- ============================================================
+
+ALTER TABLE purchase_orders
+ADD PRIMARY KEY (po_id);
+
+-- ============================================================
+-- STEP 10C: Add Foreign Key Constraint
+-- RELATIONSHIP: goods_receipts.po_id → purchase_orders.po_id
+-- PURPOSE: Link goods receipts to purchase orders
+-- BUSINESS IMPACT: Ensures valid procurement-receipt relationship
+-- ============================================================
+
+ALTER TABLE goods_receipts
+ADD CONSTRAINT fk_grn_po
+FOREIGN KEY (po_id)
+REFERENCES purchase_orders(po_id);
+
+-- ============================================================
+-- STEP 10D: Modify Column Data Type
+-- TABLE: goods_receipts
+-- COLUMN: po_id
+-- PURPOSE: Convert po_id from TEXT to VARCHAR so it can be used in a foreign key
+-- ============================================================
+
+ALTER TABLE goods_receipts
+MODIFY po_id VARCHAR(20);
+
+
+-- ============================================================
+-- FINAL SUMMARY
+-- ============================================================
+
+-- Primary keys were added to ensure uniqueness across all tables.
+
+-- Foreign keys were implemented to enforce relationships between:
+-- 1. purchase_orders → items_master
+-- 2. purchase_orders → suppliers
+-- 3. inventory_stock → items_master
+-- 4. material_issues → items_master
+-- 5. goods_receipts → purchase_orders
+
+-- These constraints ensure:
+-- - No invalid data references
+-- - Strong data consistency
+-- - Real-world ERP-like data structure
+
+-- This completes the database design phase of the project.

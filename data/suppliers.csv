@@ -1,0 +1,6 @@
+supplier_id,supplier_name,supplier_type,lead_time_days,city
+SUP001,Apex Industrial Supply,Local,Local,Houston
+SUP002,Titan Mechanical Parts,Regional,Regional,Dallas
+SUP003,VoltEdge Electricals,National,National,Chicago
+SUP004,LubeCore Solutions,Local,Local,Austin
+SUP005,SafePro Industrial,Regional,Regional,Phoenix

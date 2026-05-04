@@ -1,0 +1,49 @@
+-- ============================================================
+-- FILE: 06_insights_summary.sql
+-- PURPOSE: Business insights derived from SQL analysis
+-- PROJECT: Inventory & Procurement Analytics
+-- ============================================================
+
+-- Insight 1:
+-- 37 items are below reorder level, indicating potential stockout risk
+-- and need for immediate replenishment.
+
+-- Insight 2:
+-- 120 delayed deliveries were identified, highlighting possible
+-- supplier performance issues and delays in procurement.
+
+-- Insight 3:
+-- 20 purchase orders were partially fulfilled, indicating incomplete
+-- deliveries and pending inventory.
+
+-- Insight 4:
+-- Total inventory value is 370,260, representing capital tied up
+-- in stock and working inventory.
+
+-- Insight 5:
+-- Total procurement spend is 839,495 across the analyzed period,
+-- helping track overall purchasing cost.
+
+-- Insight 6:
+-- Top consumed items indicate high-demand materials, useful for
+-- forecasting and inventory planning.
+
+-- Insight 7:
+-- Monthly purchase trend across 7 months helps identify
+-- spending patterns and budgeting needs.
+
+-- Insight 8:
+-- Certain suppliers show high delay percentages, indicating reliability issues.
+
+-- Insight 9:
+-- Inventory is heavily concentrated in specific categories, suggesting potential overstock.
+
+-- Insight 10:
+-- Some items have not been used for over 60 days, indicating dead stock and capital lock.
+
+-- Insight 11:
+-- Inventory turnover analysis shows which items are fast-moving vs slow-moving.
+
+-- Insight 12:
+-- Inventory turnover analysis highlights top 10 fast-moving items,
+-- enabling better demand forecasting and stock optimization.

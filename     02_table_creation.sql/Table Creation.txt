@@ -1,0 +1,72 @@
+-- ============================================================
+-- FILE: 02_table_creation.sql
+-- PURPOSE: Create project tables
+-- PROJECT: Inventory & Procurement Analytics
+-- ============================================================
+
+USE inventory_project;
+
+CREATE TABLE items_master (
+    item_id VARCHAR(20),
+    item_name VARCHAR(100),
+    category VARCHAR(50),
+    uom VARCHAR(20),
+    reorder_level INT,
+    standard_cost FLOAT,
+    supplier_id VARCHAR(20)
+);
+
+CREATE TABLE suppliers (
+    supplier_id VARCHAR(20),
+    supplier_name VARCHAR(100),
+    type VARCHAR(50),
+    lead_time_days INT,
+    city VARCHAR(50)
+);
+
+CREATE TABLE inventory_stock (
+    stock_id VARCHAR(20),
+    item_id VARCHAR(20),
+    warehouse VARCHAR(20),
+    current_stock INT,
+    last_receipt_date DATE,
+    last_issue_date DATE
+);
+
+CREATE TABLE purchase_requests (
+    pr_id VARCHAR(20),
+    request_date DATE,
+    item_id VARCHAR(20),
+    quantity_requested INT,
+    department VARCHAR(50),
+    priority VARCHAR(20)
+);
+
+CREATE TABLE purchase_orders (
+    po_id VARCHAR(20),
+    pr_id VARCHAR(20),
+    supplier_id VARCHAR(20),
+    item_id VARCHAR(20),
+    order_date DATE,
+    expected_delivery_date DATE,
+    ordered_qty INT,
+    unit_price FLOAT,
+    po_status VARCHAR(20)
+);
+
+CREATE TABLE goods_receipts (
+    grn_id VARCHAR(20),
+    po_id VARCHAR(20),
+    item_id VARCHAR(20),
+    receipt_date DATE,
+    received_qty INT
+);
+
+CREATE TABLE material_issues (
+    issue_id VARCHAR(20),
+    issue_date DATE,
+    item_id VARCHAR(20),
+    issued_qty INT,
+    department VARCHAR(50),
+    usage_type VARCHAR(20)
+);

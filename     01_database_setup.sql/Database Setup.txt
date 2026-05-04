@@ -1,0 +1,9 @@
+-- ============================================================
+-- FILE: 01_database_setup.sql
+-- PURPOSE: Create and select the project database
+-- PROJECT: Inventory & Procurement Analytics
+-- ============================================================
+
+CREATE DATABASE IF NOT EXISTS inventory_project;
+
+USE inventory_project;

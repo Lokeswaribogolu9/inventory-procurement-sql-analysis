@@ -1,0 +1,101 @@
+item_id,item_name,category,uom,recorder_level,standard_cost,supplier_id
+ITM001,Electric Motor 5HP,Electrical,Nos,5,250,SUP001
+ITM002,Conveyor Belt,Mechanical,Feet,100,350,SUP002
+ITM003,Hydraulic Pump,Mechanical,Nos,2,500,SUP003
+ITM004,Gearbox Oil,Lubricant,Liters,15,800,SUP004
+ITM005,Safety Gloves,Safety,Pairs,12,900,SUP005
+ITM006,Bearing 6205,Mechanical,Nos,5,700,SUP001
+ITM007,Control Panel,Electrical,Nos,2,50,SUP002
+ITM008,Lubricant Grease,Lubricant,Kg,4,60,SUP003
+ITM009,Air Filter,Mechanical,Nos,1,120,SUP004
+ITM010,Pressure Gauge,Electrical,Nos,1,150,SUP005
+ITM011,Electric Motor 3HP,Electrical,Nos,10,140,SUP001
+ITM012,Electric Motor 7.5HP,Electrical,Nos,15,200,SUP002
+ITM013,Electric Motor 10HP,Electrical,Nos,20,300,SUP003
+ITM014,Gearbox Assembly,Mechanical,Nos,10,280,SUP004
+ITM015,Helical Gearbox,Mechanical,Nos,12,180,SUP005
+ITM016,Spur Gear Set,Mechanical,Nos,15,600,SUP001
+ITM017,V-Belt Type A,Mechanical,Nos,20,90,SUP002
+ITM018,V-Belt Type B,Mechanical,Nos,25,400,SUP003
+ITM019,Timing Belt,Mechanical,Nos,15,150,SUP004
+ITM020,Conveyor Roller,Mechanical,Nos,20,120,SUP005
+ITM021,Conveyor Idler,Mechanical,Nos,25,180,SUP001
+ITM022,Drive Pulley,Mechanical,Nos,30,250,SUP002
+ITM023,Tail Pulley,Mechanical,Nos,15,300,SUP003
+ITM024,Coupling Flexible,Mechanical,Nos,20,200,SUP004
+ITM025,Coupling Rigid,Mechanical,Nos,15,150,SUP005
+ITM026,Hydraulic Cylinder,Mechanical,Nos,10,180,SUP001
+ITM027,Hydraulic Hose,Mechanical,Nos,12,220,SUP002
+ITM028,Hydraulic Valve,Mechanical,Nos,15,100,SUP003
+ITM029,Solenoid Valve,Mechanical,Nos,10,80,SUP004
+ITM030,Ball Valve 2 Inch,Mechanical,Nos,10,200,SUP005
+ITM031,Gate Valve 4 Inch,Mechanical,Nos,15,300,SUP001
+ITM032,Butterfly Valve 6 Inch,Mechanical,Nos,15,10,SUP002
+ITM033,Pressure Transmitter,Mechanical,Nos,20,15,SUP003
+ITM034,Temperature Sensor,Electrical,Nos,10,120,SUP004
+ITM035,Level Switch,Electrical,Nos,10,180,SUP005
+ITM036,Flow Meter,Electrical,Nos,10,250,SUP001
+ITM037,Proximity Sensor,Electrical,Nos,12,5,SUP002
+ITM038,Limit Switch,Electrical,Nos,12,8,SUP003
+ITM039,Control Relay,Electrical,Nos,15,60,SUP004
+ITM040,Contactors 3 Phase,Electrical,Nos,15,200,SUP005
+ITM041,Circuit Breaker MCCB,Electrical,Nos,20,25,SUP001
+ITM042,Fuse 10A,Electrical,Nos,10,40,SUP002
+ITM043,Fuse 32A,Electrical,Nos,10,30,SUP003
+ITM044,Control Cable 2 Core,Electrical,Nos,10,30,SUP004
+ITM045,Control Cable 4 Core,Electrical,Nos,10,30,SUP005
+ITM046,Power Cable 3 Core,Electrical,Nos,10,50,SUP001
+ITM047,Cable Lug,Electrical,Nos,12,60,SUP002
+ITM048,Terminal Block,Electrical,Nos,12,70,SUP003
+ITM049,Junction Box,Electrical,Nos,15,80,SUP004
+ITM050,Panel Board,Electrical,Nos,15,90,SUP005
+ITM051,Switch Push Button,Electrical,Nos,10,120,SUP001
+ITM052,Emergency Stop Switch,Electrical,Nos,10,100,SUP002
+ITM053,Indicator Lamp Red,Electrical,Nos,10,150,SUP003
+ITM054,Indicator Lamp Green,Electrical,Nos,10,80,SUP004
+ITM055,Indicator Lamp Yellow,Electrical,Nos,10,140,SUP005
+ITM056,Bearing 6206,Mechanical,Nos,10,110,SUP001
+ITM057,Bearing 6207,Mechanical,Nos,10,50,SUP002
+ITM058,Bearing 6305,Mechanical,Nos,10,60,SUP003
+ITM059,Bearing 6306,Mechanical,Nos,10,70,SUP004
+ITM060,Bearing Housing,Mechanical,Nos,10,80,SUP005
+ITM061,Grease Gun,Mechanical,Liters,200,90,SUP001
+ITM062,Lubrication Pump,Lubricants,Liters,150,100,SUP002
+ITM063,Gear Oil ISO 220,Lubricants,Liters,150,120,SUP003
+ITM064,Hydraulic Oil ISO 68,Lubricants,Kg,100,150,SUP004
+ITM065,Compressor Oil,Lubricants,Liters,150,60,SUP005
+ITM066,Multipurpose Grease,Lubricants,Liters,120,70,SUP001
+ITM067,Cutting Oil,Lubricants,Nos,20,80,SUP002
+ITM068,Coolant Fluid,Consumables,Nos,20,90,SUP003
+ITM069,Air Filter Element,Consumables,Nos,20,300,SUP004
+ITM070,Oil Filter Element,Consumables,Nos,20,250,SUP005
+ITM071,Fuel Filter,Consumables,Nos,25,200,SUP001
+ITM072,Dust Collector Bag,Consumables,Nos,25,150,SUP002
+ITM073,Bag Filter Cage,Consumables,Nos,25,180,SUP003
+ITM074,Filter Cartridge,Consumables,Nos,25,200,SUP004
+ITM075,Gasket Sheet,Consumables,Nos,25,220,SUP005
+ITM076,Rubber Gasket,Consumables,Nos,25,240,SUP001
+ITM077,O Ring Set,Consumables,Nos,15,260,SUP002
+ITM078,Mechanical Seal,Mechanical,Nos,15,280,SUP003
+ITM079,Seal Kit,Mechanical,Nos,15,300,SUP004
+ITM080,Fasteners Bolt M10,Mechanical,Nos,15,320,SUP005
+ITM081,Fasteners Bolt M12,Mechanical,Nos,20,340,SUP001
+ITM082,Nut M10,Mechanical,Nos,20,360,SUP002
+ITM083,Nut M12,Mechanical,Nos,20,380,SUP003
+ITM084,Washer M10,Mechanical,Nos,20,400,SUP004
+ITM085,Washer M12,Mechanical,Nos,20,50,SUP005
+ITM086,Anchor Bolt,Mechanical,Nos,20,80,SUP001
+ITM087,Threaded Rod,Mechanical,Nos,20,100,SUP002
+ITM088,Safety Helmet,Safety,Nos,20,120,SUP003
+ITM089,Safety Gloves Rubber,Safety,Nos,20,150,SUP004
+ITM090,Safety Shoes,Safety,Nos,20,20,SUP005
+ITM091,Reflective Jacket,Safety,Nos,20,30,SUP001
+ITM092,Face Shield,Safety,Nos,20,200,SUP002
+ITM093,Ear Plug,Safety,Nos,20,250,SUP003
+ITM094,Fire Extinguisher,Safety,Nos,20,300,SUP004
+ITM095,First Aid Kit,Safety,Nos,5,350,SUP005
+ITM096,Packing Material Box,Consumables,Nos,10,400,SUP001
+ITM097,Plastic Pallet,Consumables,Nos,10,50,SUP002
+ITM098,Wooden Pallet,Consumables,Nos,10,60,SUP003
+ITM099,Stretch Film Roll,Consumables,Nos,10,50,SUP004
+ITM100,Strapping Roll,Consumables,Nos,15,30,SUP005

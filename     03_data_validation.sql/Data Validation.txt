@@ -1,0 +1,85 @@
+-- ============================================================
+-- FILE: 03_data_validation.sql
+-- PURPOSE: Validate that data is correctly loaded into tables
+-- PROJECT: Inventory & Procurement Analytics
+-- ============================================================
+
+-- Step 1: Select database
+USE inventory_project;
+
+-- ------------------------------------------------------------
+-- Check total number of records in items_master table
+-- This confirms whether item data is successfully loaded
+-- ------------------------------------------------------------
+SELECT COUNT(*) AS total_items
+FROM items_master;
+
+
+-- ------------------------------------------------------------
+-- Check total records in inventory_stock table
+-- ------------------------------------------------------------
+SELECT COUNT(*) AS total_inventory
+FROM inventory_stock;
+
+-- ------------------------------------------------------------
+-- Check total purchase requests
+-- ------------------------------------------------------------
+SELECT COUNT(*) AS total_pr
+FROM purchase_requests;
+
+-- ------------------------------------------------------------
+-- Check total purchase orders
+-- ------------------------------------------------------------
+SELECT COUNT(*) AS total_po
+FROM purchase_orders;
+
+-- ------------------------------------------------------------
+-- Check total goods receipts
+-- ------------------------------------------------------------
+SELECT COUNT(*) AS total_grn
+FROM goods_receipts;
+
+-- ------------------------------------------------------------
+-- Check total material issues
+-- ------------------------------------------------------------
+SELECT COUNT(*) AS total_issues
+FROM material_issues;
+
+-- ------------------------------------------------------------
+-- Check total suppliers
+-- ------------------------------------------------------------
+SELECT COUNT(*) AS total_suppliers
+FROM suppliers;
+
+
+-- ------------------------------------------------------------
+-- Check for duplicate item IDs in items_master
+-- items_master should ideally have unique item_id values
+-- ------------------------------------------------------------
+SELECT
+    item_id,
+    COUNT(*) AS duplicate_count
+FROM items_master
+GROUP BY item_id
+HAVING COUNT(*) > 1;
+
+
+-- ------------------------------------------------------------
+-- Check for missing values in purchase_orders
+-- Ensures critical fields like supplier_id and item_id are present
+-- ------------------------------------------------------------
+SELECT *
+FROM purchase_orders
+WHERE supplier_id IS NULL
+   OR item_id IS NULL;
+
+-- ------------------------------------------------------------
+-- Check for goods receipts without matching purchase orders
+-- Every goods receipt should be linked to a valid purchase order
+-- ------------------------------------------------------------
+SELECT
+    gr.po_id
+FROM goods_receipts AS gr
+LEFT JOIN purchase_orders AS po
+    ON gr.po_id = po.po_id
+WHERE po.po_id IS NULL;
